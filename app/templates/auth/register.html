@@ -1,0 +1,33 @@
+{% extends 'auth/base.html' %}
+
+{% block title %}
+    Регистрация
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row vh-100">
+            <div class="md:col-6 xl:col-4 p-5 d-flex flex-column justify-content-end">
+                <div class="p-5 sidebar d-flex flex-column justify-content-center rounded-9 bg-body shadow-xl">
+                    <form class="grid grid-cols-1 gap-5 p-1 md:p-5" data-bs-validate novalidate>
+                        <h2>Регистрация</h2>
+                        <div class="form-field">
+                            <label for="emailField" class="form-label">Ваш E-mail</label>
+                            <input type="email" class="form-control" id="emailField" required aria-describedby="emailFieldError">
+                            <div id="emailFieldError" class="invalid-feedback">Введите свой E-mail</div>
+                        </div>
+                        <div class="form-field">
+                            <label for="passwordField" class="form-label">Придумайте пароль</label>
+                            <input type="password" class="form-control" id="passwordField" required aria-describedby="passwordFieldError">
+                            <div id="passwordFieldError" class="invalid-feedback">Придумайте свой пароль</div>
+                        </div>
+                        <div class="d-flex gap-5">
+                            <button class="btn-solid theme-primary justify-self-start w-100" type="submit">Регистрация</button>
+                            <a href="{{ url_for('login') }}" class="btn-solid theme-secondary justify-self-start w-100">Войти</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,50 @@
+# PostgreSQL и пользовательские данные
+pg_data/
+uploads/
+storage/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Python cache
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+
+# Сборка Python
+build/
+dist/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+
+# Системные файлы
+**/.DS_Store
+**/Thumbs.db
+
+# Логи
+**/*.log
+logs/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+
+# Временные файлы
+*.tmp
+*.bak

@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: lms_postgres
+    env_file:
+      - .env
+    volumes:
+      - ./pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: always
+
+  fastapi:
+    build: .
+    container_name: lms_fastapi
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default:
+        ipv4_address: 172.30.0.5
+    restart: always
+
+  nginx:
+    image: nginx:alpine
+    container_name: lms_nginx
+    ports:
+      - "127.0.0.1:8080:80"
+      - "127.0.0.1:443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./app/static:/app/app/static:ro
+      - ./uploads:/app/uploads:ro
+      - ./certbot:/etc/nginx/ssl:ro
+    depends_on:
+      - fastapi
+    networks:
+      default:
+        ipv4_address: 172.30.0.10
+    restart: always
+
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
