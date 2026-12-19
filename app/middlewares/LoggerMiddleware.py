@@ -60,7 +60,7 @@ class LoggerMiddleware(BaseHTTPMiddleware):
             if 400 <= response.status_code < 500:
                 return templates.TemplateResponse(
                     request=request,
-                    name="errors/400.html",
+                    name="errors/404.html",
                     context={
                         "agreed": agreed,
                     },
