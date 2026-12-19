@@ -9,7 +9,8 @@ async def create_roles():
 
         roles_to_create = [
             {"name": "admin", "description": "Администратор сайта"},
-            {"name": "user", "description": "Обычный пользователь"},
+            {"name": "teacher", "description": "Преподаватель"},
+            {"name": "student", "description": "Ученик"},
             {"name": "manager", "description": "Менеджер"}
         ]
 

@@ -25,7 +25,7 @@ __all__ = [
     "Video",
     "Message",
     "Page",
-    "Questions.py",
+    "Questions",
     "Option",
     "Payment",
     "Notification",
